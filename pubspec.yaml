@@ -1,0 +1,29 @@
+name: visit_proof
+description: "Geo-tagged visit proof for field technicians: before/after photos, customer e-signature, service-report PDF. Offline, on-device."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  # Each does something the app cannot do itself; see the README.
+  crypto: ^3.0.8
+  flutter:
+    sdk: flutter
+  geolocator: ^14.2.0
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+
+  uses-material-design: true
+

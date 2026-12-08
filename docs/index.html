@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Geo-tagged visit proof app for field technicians · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for AMC and warranty technicians: geo-tagged, time-stamped before and after photos, a customer e-signature, and a sealed service-report PDF to share when back in signal. All data stays on the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Geo-tagged visit proof app for field technicians">
+<meta property="og:description" content="Before and after photos stamped with time and place, the customer's signature, and a sealed PDF service report — proof that the technician came and the work was done.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">visit proof</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Field service · India + Philippines</div>
+      <h1>Geo-tagged visit proof app for field technicians</h1>
+      <p class="lede">&ldquo;Your technician never came.&rdquo; &ldquo;The AC was never cleaned.&rdquo; With this app the technician answers with a service report: before and after photos stamped with the time and the place, the customer&rsquo;s signature, and a digest that shows the record was not changed afterwards.</p>
+      <div class="who">
+        <span class="pill">Field technicians on AMC and warranty visits</span>
+        <span class="pill reg">Works offline</span>
+        <span class="pill reg">No account, no server</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>A service visit becomes one record on the technician&rsquo;s phone. The app walks through it in the order the work happens: <strong>check in</strong> at the door, take <strong>before photos</strong>, write what was <strong>done</strong>, take <strong>after photos</strong>, and hand the phone to the customer to <strong>sign</strong>.</p>
+        <p>Every photo is taken with the camera &mdash; never picked from the gallery &mdash; and stamped the moment it is taken with the phone&rsquo;s time, a GPS fix with its accuracy, and a SHA-256 fingerprint of the exact image. The app then checks the visit: was each photo taken near the site, was the GPS fix good enough and fresh, did the &ldquo;after&rdquo; photos come after the &ldquo;before&rdquo; ones, did the customer sign after the work, did a mock-location app supply the position.</p>
+        <p>When everything required is there, the technician <strong>completes</strong> the visit. From that moment it is sealed: nothing can be edited, and a SHA-256 digest over the whole record &mdash; including every photo&rsquo;s fingerprint &mdash; is printed on every page of the report.</p>
+        <p>The report is a <strong>PDF</strong> built on the phone: the job details, every photo with its time, coordinates and distance from the site, the list of anything the checks flagged, the customer&rsquo;s signature drawn as vectors, and the digest. A small <strong>record file</strong> travels with it, holding the exact text that was hashed.</p>
+        <p>No signal at the site? Nothing waits on the network. Completed visits sit in an <strong>outbox</strong> on the home screen until the technician is back in signal and shares them &mdash; to WhatsApp, Gmail, Drive or anything else on the phone. The app marks each one sent when the phone confirms the hand-off.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Technicians and small service firms doing AMC (annual maintenance contract) and warranty visits &mdash; air-conditioners, water purifiers, inverters and solar, lifts, generators, CCTV, office equipment &mdash; in India and the Philippines, where &ldquo;nobody came&rdquo; and &ldquo;nothing was done&rdquo; disputes cost a visit charge or an AMC renewal and are settled today by whoever argues longest.</p>
+
+        <h2>What it checks</h2>
+        <p>Needed before a visit can be completed:</p>
+        <ul>
+          <li>customer name, a description of the work done,</li>
+          <li>at least one &ldquo;before&rdquo; and one &ldquo;after&rdquo; photo,</li>
+          <li>a signature long enough to be a signature, and the signer&rsquo;s name.</li>
+        </ul>
+        <p>Printed on the report as warnings, for the reader to weigh:</p>
+        <ul>
+          <li>a photo taken further than <strong>150 m</strong> from the site (adjustable),</li>
+          <li>a GPS fix less accurate than <strong>50 m</strong> (adjustable), or with no accuracy figure,</li>
+          <li>a fix more than <strong>10 minutes</strong> away from its photo (adjustable),</li>
+          <li>a photo with no location at all,</li>
+          <li>a position Android reports as coming from a mock-location app,</li>
+          <li>an &ldquo;after&rdquo; photo earlier than a &ldquo;before&rdquo; photo, a photo before check-in, or a signature before the last &ldquo;after&rdquo; photo,</li>
+          <li>a check-in far from the site coordinates the office supplied.</li>
+        </ul>
+        <p>&ldquo;The site&rdquo; is the coordinates on the job sheet if the office gave them, otherwise the technician&rsquo;s check-in, otherwise the first located &ldquo;before&rdquo; photo &mdash; and the report says which.</p>
+
+        <h2>Worked example</h2>
+        <p>Ramesh Traders, 12 MG Road, Bengaluru, site at <code>12.971600, 77.594600</code>. AMC visit for a split AC that is not cooling.</p>
+        <ol class="steps">
+          <li>10:00 IST &mdash; the technician checks in. GPS: on the site, &plusmn;8 m.</li>
+          <li>10:02 &mdash; &ldquo;Before 1&rdquo;, the clogged filter, on the site. 10:03 &mdash; &ldquo;Before 2&rdquo;, the outdoor unit on the terrace, GPS &plusmn;80 m, placed 334 m away.</li>
+          <li>Work done: &ldquo;Cleaned filters, topped up gas, tested 18&nbsp;&deg;C at outlet.&rdquo;</li>
+          <li>10:45 &mdash; &ldquo;After 1&rdquo;. 10:50 &mdash; the owner reads &ldquo;I confirm the technician visited and the work described in this report was carried out&rdquo;, types his name, signs.</li>
+          <li>11:00 &mdash; Complete. Sealed, digest <code>891fcb62aa17ef56&hellip;</code>.</li>
+          <li>The report prints two warnings for Before 2: accuracy 80 m (limit 50 m), and 334 m from the site (limit 150 m). Everything else passes. On the way back, in signal, the technician shares the PDF and the record to the office WhatsApp group; the visit moves from &ldquo;waiting to send&rdquo; to &ldquo;Sent&rdquo;.</li>
+        </ol>
+        <p>Anyone holding the record file can recheck the seal:</p>
+<pre><code>jq -j .evidence SR-20261208-0001_Ramesh-Traders.json | shasum -a 256
+# must equal the "evidenceDigest" in the same file and the digest on the PDF</code></pre>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/geo-tagged-visit-proof.git
+cd geo-tagged-visit-proof
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # proof checks, sealing, PDF writer, app flow
+flutter analyze
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+        <p>The app asks for the camera and for location while in use. Refuse location and photos are still kept, each flagged &ldquo;no location&rdquo; on the report.</p>
+
+        <h2>What it stores</h2>
+        <p>One JSON file with the visits and settings, the photos as the JPEGs the camera returned, and the reports you generate &mdash; all in the app&rsquo;s private folder on the phone.</p>
+        <p>There is no account, no server and no analytics, and the app opens no network connection of its own. Reports leave the phone only when the technician shares them, through apps they already use.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Stamped photos</h3>
+          <p>Camera only. Each photo carries the phone time, a GPS fix with its accuracy, and a SHA-256 of its bytes.</p>
+        </div>
+        <div class="feat">
+          <h3>On-site checks</h3>
+          <p>Distance from the site, GPS accuracy and freshness, mock locations, and the order of events &mdash; with limits the firm sets.</p>
+        </div>
+        <div class="feat">
+          <h3>Customer e-signature</h3>
+          <p>Signed with a finger under a plain statement, with the signer&rsquo;s name, time and place. Drawn as vectors in the PDF.</p>
+        </div>
+        <div class="feat">
+          <h3>Sealed on completion</h3>
+          <p>Once completed nothing changes, and a SHA-256 digest of the record is printed on every page.</p>
+        </div>
+        <div class="feat">
+          <h3>PDF built on the phone</h3>
+          <p>An A4 service report with every photo embedded unaltered, its own small PDF writer, no cloud service.</p>
+        </div>
+        <div class="feat">
+          <h3>Outbox for no-signal sites</h3>
+          <p>Completed reports wait on the home screen until you share them; each is marked sent when the phone confirms.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not prove.</strong> It records what the phone says: the phone&rsquo;s clock and the phone&rsquo;s location service. A technician who changes the phone&rsquo;s clock or uses a location spoofer that Android does not detect can still produce a plausible report; the checks make that harder and more visible, not impossible. The digest shows the record was not edited <em>after completion</em> &mdash; it is not a trusted timestamp and not a legal digital signature.</p>
+        <p>The <strong>e-signature is a drawn signature</strong>, a record of the customer&rsquo;s acceptance. It is not an Aadhaar eSign or a certificate-based digital signature, and whether it is enough for a particular contract or dispute is for the firm and its lawyer to decide.</p>
+        <p>There is <strong>no back-office server and no automatic sync</strong>. &ldquo;Sync&rdquo; means the technician sharing the report when back in signal. Visits live on one phone; if it is lost before reports are shared, they are lost with it.</p>
+        <p>The PDF uses the built-in Helvetica font, so names in Devanagari, Tamil or other scripts print as &ldquo;?&rdquo; &mdash; the report says so, and the record file keeps the original text. No maps are drawn (they would need a map service); coordinates are printed to paste into any maps app.</p>
+        <p>It is not a job scheduler, an invoicing or GST/BIR tool, a spare-parts tracker or a technician-tracking system.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
